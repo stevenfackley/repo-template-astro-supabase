@@ -1,8 +1,30 @@
 {
   "permissions": {
     "allow": [
-      "Bash(gh:*)",
-      "Bash(git:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh workflow list:*)",
+      "Bash(gh workflow view:*)",
       "Bash(docker compose:*)",
       "Bash(docker build:*)",
       "Bash(docker ps:*)",
@@ -15,10 +37,6 @@
       "Bash(npx vitest:*)",
       "Bash(npx playwright:*)",
       "Bash(npx tsx:*)",
-      "Bash(kubectl get:*)",
-      "Bash(kubectl logs:*)",
-      "Bash(helm template:*)",
-      "Bash(helm diff:*)",
       "Bash(psql:*)",
       "Bash(pg_isready:*)"
     ],
@@ -30,13 +48,31 @@
       "Bash(npx drizzle-kit drop:*)"
     ]
   },
-  "env": { "POWERSHELL_TELEMETRY_OPTOUT": "1" },
+  "env": {
+    "POWERSHELL_TELEMETRY_OPTOUT": "1"
+  },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "pwsh -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-secret-scan.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "pwsh -NoProfile -File .claude/hooks/format-node.ps1" }
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-node.ps1\""
+          }
         ]
       }
     ]
