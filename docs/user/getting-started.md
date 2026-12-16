@@ -1,7 +1,7 @@
 # Getting started
 
 ## Prereqs
-- Node 22+, Docker Desktop, PowerShell 7.
+- Node 22+, Docker (Engine or Desktop) with Compose, PowerShell 7.
 
 ## Run
 ```

@@ -5,7 +5,7 @@ Report vulnerabilities privately to stevenfackley@gmail.com. Do not open public 
 ## Guarantees
 - No telemetry SDKs. No static AWS keys. OIDC only.
 - Secrets never committed. `.env.example` documents names; real values live in GitHub Secrets.
-- Pre-commit hook scans `src/**` and `scripts/**` for key patterns.
+- Pre-commit hook (`.claude/hooks/pre-commit-secret-scan.ps1`) scans every pending change for key patterns; `scripts/scan-secrets.ps1` scans the whole tracked tree.
 - Branch protection requires `ci` and `secret-scan` green.
 
 ## Dependencies
