@@ -5,7 +5,7 @@ Report vulnerabilities privately to stevenfackley@gmail.com. Do not open public 
 ## Guarantees
 - No telemetry SDKs. No static AWS keys. OIDC only.
 - Secrets never committed. `.env.example` documents names; real values live in GitHub Secrets.
-- Pre-commit hook (`.claude/hooks/pre-commit-secret-scan.ps1`) scans every pending change for key patterns; `scripts/scan-secrets.ps1` scans the whole tracked tree.
+- Claude Code hook (`.claude/hooks/pre-commit-secret-scan.ps1`, PreToolUse on `git commit`) blocks a commit when any pending change (staged, unstaged or untracked) adds a key pattern. A `git commit` run outside Claude Code is not scanned. `scripts/scan-secrets.ps1` (run by `/ship`) scans every tracked file and every new file that is not ignored, except `.env.example`, `docs/**`, `.claude/**`, `.agents/**`, `skills/**` and the scanner itself. CI's `secret-scan` job uses the same leave-outs.
 - Branch protection requires `ci` and `secret-scan` green.
 
 ## Dependencies
